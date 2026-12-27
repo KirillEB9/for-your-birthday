@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Маленький сюрприз ♡</title>
+        <meta property="og:title" content="Тебе письмо ♡">
+    <meta property="og:description" content="Открой, там для тебя кое-что есть">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kirilleb9.github.io/for-a-sweet-girl/">
+    <meta property="og:image" content="https://kirilleb9.github.io/for-a-sweet-girl/images/envelope.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="extra.css">
+</head>
+
+<body>
+
+    <!-- 1. Первая страница -->
+    <div class="intro" id="intro">
+        <h1>У меня есть кое-что для тебя...</h1>
+        <button onclick="openGift()">Открыть сюрприз</button>
+    </div>
+
+    <!-- 2.  Поздравление-->
+    <div class="gift" id="gift" hidden>
+        <h1>from me to you♡</h1>
+        <p>Хочу напомнить тебе, какая ты красивая, уютная, открытая, смешная, ласковая и добрая. С тобой всегда можно найти тему для разговора, поднять себе настроение и посмеяться над какой-нибудь пустяковой мелочью. Я ценю знакомство с такой чудесной девушкой, как ты! 
+С днём рождения, Соня 😽</p>
+
+        <img src="images/main1.jpg" alt="Цветы">
+
+        <h2>  </h2>
+        <p>а тут еще одна открытка
+
+        <button onclick="showCard()">жми </button>
+    </div>
+
+    <!-- 3. Открывающаяся открытка -->
+    <section class="card-scene" id="cardScene" hidden>
+        <div class="card" id="card" onclick="toggleCard()">
+            <div class="card-cover">
+                <h2> </h2>
+                <p>Нажми, чтобы открыть</p>
+            </div>
+            <div class="card-inside">
+                <p> подборка фоток  😽😽😽</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Содержимое открытки -->
+    <main class="surprise" id="surprise" hidden>
+
+        <h2>📷📷📷</h2>
+        <div class="sheets">
+            <figure class="sheet">
+                <img src="images/img2.jpg" alt="Фото 1">
+                <figcaption>
+                    <strong> ❤️</strong>
+                    <span> </span>
+                </figcaption>
+            </figure>
+            <figure class="sheet">
+                <img src="images/img3.jpg" alt="Фото 2">
+                <figcaption>
+                    <strong>🐶😍</strong>
+                    <span></span>
+                </figcaption>
+            </figure>
+            <figure class="sheet">
+                <img src="images/img4.jpg" alt="Фото 3">
+                <figcaption>
+                    <strong>😼🐰</strong>
+                    <span> </span>
+                </figcaption>
+            </figure>
+        </div>
+
+        <h2>я знаю что ты...</h2>
+        <p class="hint"></p>
+        <div class="facts">
+            <button class="fact" onclick="this.classList.toggle('open')">
+                <span class="front">Факт 1</span>
+                <span class="back">честная и яркая </span>
+            </button>
+            <button class="fact" onclick="this.classList.toggle('open')">
+                <span class="front">Факт 2</span>
+                <span class="back">не злая а добрая </span>
+            </button>
+            <button class="fact" onclick="this.classList.toggle('open')">
+                <span class="front">Факт 3</span>
+                <span class="back">искрения и прямолинейная </span>
+            </button>
+        </div>
+
+        <p class="days">Ты уже прожила <strong id="5840">5840</strong> дней</p>
+<section class="cake-block">
+    <h2>ДУЙ!</h2>
+    <p id="cakeMsg"></p>
+
+    <div class="cake" id="cake" onclick="blowCandles()">
+        <div class="candles">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+        </div>
+        <div class="layer-top"></div>
+        <div class="layer-bottom"></div>
+        <div class="plate"></div>
+    </div>
+
+    <button id="blowBtn" onclick="blowCandles()">Задуть свечи</button>
+</section>
+
+<section class="reasons" id="reasons" hidden>
+    <h2>Почему ты классная </h2>
+    <ul id="reasonList"></ul>
+    <button id="reasonBtn" onclick="addReason()">Первая причина</button>
+</section>
+        <div class="background">
+            <div class="paper">
+                <h1>С днём рождения! ♡</h1>
+                <p>
+            </div>
+        </div>
+    </main>
+
+    <footer>Сделано с теплом ♡</footer>
+ </body> <script src="script.js"></script>
+<canvas id="confetti"></canvas>
