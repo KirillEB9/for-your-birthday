@@ -170,3 +170,353 @@
     line-height: 1.6;
     color: #80545d;
 }
+/* ---------- Первая страница: сердечки и печать ---------- */
+.intro {
+    position: relative;
+    overflow: hidden;
+}
+
+.intro h1,
+.intro button {
+    position: relative;
+    z-index: 1;
+}
+
+#typed { min-height: 1.3em; }
+
+#typed.typing::after {
+    content: "|";
+    margin-left: 4px;
+    color: #df6a83;
+    animation: blink .8s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+/* ---------- Первая страница: сердечки и печать ---------- */
+.intro {
+    position: relative;
+    overflow: hidden;
+}
+
+.intro h1,
+.intro button {
+    position: relative;
+    z-index: 1;
+}
+
+#typed { min-height: 1.3em; }
+
+#typed.typing::after {
+    content: "|";
+    margin-left: 4px;
+    color: #df6a83;
+    animation: blink .8s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* Кнопка появляется после того, как текст напечатан */
+#introBtn {
+    transition: opacity .9s ease, background .3s, transform .3s;
+}
+
+#introBtn.wait {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Плавающие сердечки */
+.hearts {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hearts span {
+    position: absolute;
+    bottom: -50px;
+    color: #f4b9ca;
+    opacity: 0;
+    animation-name: floatUp;
+    animation-timing-function: ease-in;
+    animation-fill-mode: forwards;
+}
+
+@keyframes floatUp {
+    0%   { transform: translateY(0) rotate(-10deg); opacity: 0; }
+    10%  { opacity: .8; }
+    50%  { transform: translateY(-50vh) rotate(12deg); }
+    100% { transform: translateY(-115vh) rotate(-8deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hearts { display: none; }
+}
+/* ---------- Плавные переходы между страницами ---------- */
+html { scroll-behavior: smooth; }
+
+/* Первая страница растворяется, слегка увеличиваясь */
+.intro {
+    transition: opacity .7s ease, transform .7s ease, filter .7s ease;
+}
+
+.intro.leaving {
+    opacity: 0;
+    transform: scale(1.05);
+    filter: blur(6px);
+    pointer-events: none;
+}
+
+/* Каждая следующая страница мягко выплывает снизу */
+@keyframes pageIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.gift,
+.card-scene:not([hidden]),
+.surprise:not([hidden]),
+.reasons:not([hidden]) {
+    animation: pageIn 1.1s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro, .gift, .card-scene, .surprise, .reasons {
+        transition: none;
+        animation: none;
+    }
+}
+/* ---------- Общий фон: лёгкий оттенок и декор на весь сайт ---------- */
+
+/* Слой 1: розовый оттенок по углам и мелкие цветочки с сердечками */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle at 0% 0%, rgba(244, 185, 202, .40), transparent 45%),
+        radial-gradient(circle at 100% 100%, rgba(244, 185, 202, .40), transparent 45%),
+        radial-gradient(circle at 100% 0%, rgba(255, 214, 224, .45), transparent 40%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='%23f4b9ca' opacity='.55'%3E%3Cg transform='translate(40 45)'%3E%3Ccircle cx='0' cy='-9' r='7'/%3E%3Ccircle cx='9' cy='-3' r='7'/%3E%3Ccircle cx='5' cy='8' r='7'/%3E%3Ccircle cx='-5' cy='8' r='7'/%3E%3Ccircle cx='-9' cy='-3' r='7'/%3E%3C/g%3E%3Cpath transform='translate(150 150) scale(1.1)' d='M0 8 C-14 -4 -8 -16 0 -8 C8 -16 14 -4 0 8Z'/%3E%3C/g%3E%3Ccircle cx='40' cy='45' r='4' fill='%23fff'/%3E%3Ccircle cx='170' cy='40' r='3' fill='%23f4b9ca' opacity='.5'/%3E%3Ccircle cx='60' cy='170' r='3' fill='%23f4b9ca' opacity='.5'/%3E%3C/svg%3E");
+    background-size: auto, auto, auto, 220px 220px;
+    animation: bgDrift 90s linear infinite;
+}
+
+@keyframes bgDrift {
+    from { background-position: 0 0, 0 0, 0 0, 0 0; }
+    to   { background-position: 0 0, 0 0, 0 0, 220px 220px; }
+}
+
+/* Слой 2: большие цветы в углах экрана */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .35;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23f4b9ca'%3E%3Ccircle cx='90' cy='58' r='26'/%3E%3Ccircle cx='120' cy='80' r='26'/%3E%3Ccircle cx='108' cy='115' r='26'/%3E%3Ccircle cx='72' cy='115' r='26'/%3E%3Ccircle cx='60' cy='80' r='26'/%3E%3C/g%3E%3Ccircle cx='90' cy='90' r='16' fill='%23fff3c4'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23f4b9ca'%3E%3Ccircle cx='90' cy='58' r='26'/%3E%3Ccircle cx='120' cy='80' r='26'/%3E%3Ccircle cx='108' cy='115' r='26'/%3E%3Ccircle cx='72' cy='115' r='26'/%3E%3Ccircle cx='60' cy='80' r='26'/%3E%3C/g%3E%3Ccircle cx='90' cy='90' r='16' fill='%23fff3c4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 220px, 170px;
+    background-position: -60px calc(100% + 50px), calc(100% + 45px) -45px;
+}
+
+/* Чтобы декор было видно, делаем фоны страниц прозрачными */
+.intro,
+.background {
+    background: transparent;
+}
+
+@media (max-width: 600px) {
+    body::after { background-size: 150px, 120px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before { animation: none; }
+}
+/* ---------- Читаемый тёмно-бордовый текст ---------- */
+:root {
+    --text-main: #5e2438;      /* основной текст */
+    --text-title: #8e3350;     /* заголовки */
+    --text-soft: #7a4455;      /* подписи и мелкий текст */
+    --card-text: #5e2438;      /* текст в открытке и карточках */
+}
+
+body {
+    color: var(--text-main);
+}
+
+h1, h2, h3 {
+    color: var(--text-title);
+}
+
+p {
+    color: var(--text-main);
+}
+
+.hint,
+.sheet span {
+    color: var(--text-soft);
+    opacity: 1;
+}
+
+.sheet strong,
+.paper h1,
+.paper h3 {
+    color: var(--text-title);
+}
+
+.paper p,
+#reasonList li {
+    color: var(--text-main);
+}
+
+/* Лёгкое светлое свечение вокруг букв, чтобы текст не терялся на узоре */
+h1, h2, h3, p {
+    text-shadow: 0 0 10px rgba(255, 244, 246, .9),
+                 0 0 3px rgba(255, 244, 246, .8);
+}
+
+/* На белых листах и бумаге свечение не нужно */
+.paper h1, .paper h3, .paper p,
+.sheet strong, .sheet span,
+#reasonList li {
+    text-shadow: none;
+}
+/* ---------- Конструктор торта ---------- */
+.palette {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 420px;
+    margin: 20px auto 10px;
+}
+
+.tool {
+    background: #fffafa;
+    color: #5e2438;
+    border: 1px solid #f6dfe4;
+    border-radius: 20px;
+    padding: 10px 16px;
+    font-size: 18px;
+    box-shadow: 0 4px 12px rgba(230, 184, 194, .3);
+}
+
+.tool:hover {
+    background: #fde6ec;
+    transform: translateY(-2px);
+}
+
+.tool.active {
+    background: #f4b9ca;
+    border-color: #df6a83;
+}
+
+.cake-build {
+    width: 310px;
+    max-width: 100%;
+    margin: 20px auto;
+    cursor: default;
+}
+
+.cake-build .layer-top { width: 210px; }
+.cake-build .layer-bottom { width: 270px; }
+.cake-build .plate { width: 310px; max-width: 100%; }
+
+/* Поверхность торта, на которую ставим предметы */
+.cake-top {
+    position: relative;
+    width: 210px;
+    height: 130px;
+    margin: 0 auto;
+    cursor: pointer;
+}
+
+.cake-top::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    height: 34px;
+    border-radius: 50%;
+    background: #f9d3de;
+    box-shadow: inset 0 -4px 0 #f4b9ca;
+}
+
+.cake-top .candle,
+.cake-top .deco {
+    position: absolute;
+    transform: translateX(-50%);
+    animation: pop .35s ease;
+}
+
+.cake-top .deco {
+    font-size: 26px;
+    line-height: 1;
+}
+
+@keyframes pop {
+    from { transform: translateX(-50%) scale(0); }
+    to   { transform: translateX(-50%) scale(1); }
+}
+
+.cake.out .cake-top {
+    cursor: default;
+    pointer-events: none;
+}
+
+.cake-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+/* ---------- Украшения по всему торту ---------- */
+.cake-build {
+    position: relative;
+    cursor: pointer;
+}
+
+.cake-build > .candle,
+.cake-build > .deco {
+    position: absolute;
+}
+
+.cake-build > .candle {
+    transform: translate(-50%, -100%);
+    animation: popCandle .35s ease;
+}
+
+.cake-build > .deco {
+    font-size: 26px;
+    line-height: 1;
+    transform: translate(-50%, -50%);
+    animation: popDeco .35s ease;
+}
+
+@keyframes popCandle {
+    from { transform: translate(-50%, -100%) scale(0); }
+    to   { transform: translate(-50%, -100%) scale(1); }
+}
+
+@keyframes popDeco {
+    from { transform: translate(-50%, -50%) scale(0); }
+    to   { transform: translate(-50%, -50%) scale(1); }
+}
+
+.cake-build.out {
+    cursor: default;
+    pointer-events: none;
+}

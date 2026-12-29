@@ -7,20 +7,20 @@
         <meta property="og:title" content="Тебе письмо ♡">
     <meta property="og:description" content="Открой, там для тебя кое-что есть">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kirilleb9.github.io/for-a-sweet-girl/">
-    <meta property="og:image" content="https://kirilleb9.github.io/for-a-sweet-girl/images/envelope.jpg">
+    <meta property="og:url" content="https://kirilleb9.github.io/for-your-birthday/">
+<meta property="og:image" content="https://kirilleb9.github.io/for-your-birthday/images/envelope.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="extra.css">
+    <link rel="icon" type="image/jpeg" href="images/envelope.jpg">
 </head>
 
 <body>
 
-    <!-- 1. Первая страница -->
-    <div class="intro" id="intro">
-        <h1>У меня есть кое-что для тебя...</h1>
-        <button onclick="openGift()">Открыть сюрприз</button>
-    </div>
+  <div class="intro" id="intro">
+    <h1 id="typed">У меня есть кое-что для тебя...</h1>
+    <button id="introBtn" onclick="openGift()">Открыть сюрприз</button>
+</div>
 
     <!-- 2.  Поздравление-->
     <div class="gift" id="gift" hidden>
@@ -96,21 +96,29 @@
 
         <p class="days">Ты уже прожила <strong id="5840">5840</strong> дней</p>
 <section class="cake-block">
-    <h2>ДУЙ!</h2>
-    <p id="cakeMsg"></p>
+    <h2> 🎂</h2>
+    <p id="cakeMsg">Выбери украшение и нажимай на торт, чтобы поставить его</p>
 
-    <div class="cake" id="cake" onclick="blowCandles()">
-        <div class="candles">
-            <div class="candle"><div class="flame"></div></div>
-            <div class="candle"><div class="flame"></div></div>
-            <div class="candle"><div class="flame"></div></div>
-        </div>
+    <div class="palette" id="palette">
+        <button class="tool active" data-tool="candle">🕯️ Свеча</button>
+        <button class="tool" data-tool="🍓">🍓</button>
+        <button class="tool" data-tool="🍒">🍒</button>
+        <button class="tool" data-tool="🍫">🍫</button>
+        <button class="tool" data-tool="🍌">🍌</button>
+        <button class="tool" data-tool=" 🍭"> 🍭</button>
+    </div>
+
+    <div class="cake cake-build" id="cake">
+        <div class="cake-top" id="cakeTop"></div>
         <div class="layer-top"></div>
         <div class="layer-bottom"></div>
         <div class="plate"></div>
     </div>
 
-    <button id="blowBtn" onclick="blowCandles()">Задуть свечи</button>
+    <div class="cake-actions">
+        <button class="tool" id="undoBtn">Убрать последнее</button>
+        <button id="blowBtn" onclick="blowCandles()">Задуть свечи</button>
+    </div>
 </section>
 
 <section class="reasons" id="reasons" hidden>
